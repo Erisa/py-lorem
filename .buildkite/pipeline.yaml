@@ -52,12 +52,12 @@ steps:
       buildkite-agent annotate --style info --context result 'Result 2 download: <a href="artifact://result2.txt">result2.txt</a>'
 
   - name: ":docker: Build and Push"
-    command: "docker build -t py-lorem:latest"
+    command: "docker build -t py-lorem:latest ."
     plugins:
       - docker-image-push#v1.3.0:
           provider: buildkite
           image: py-lorem
-          tag: "v1.3.0"
+          tag: "latest"
           buildkite:
             org-slug: erisa
             registry-slug: eri
