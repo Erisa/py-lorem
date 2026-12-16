@@ -1,0 +1,52 @@
+agents:
+  queue: "pve"
+
+steps:
+  - name: ":python: Check Python version"
+    command: "python3 --version"
+    plugins:
+      - docker#v5.15.0:
+          image: "python:3.13"
+
+  - wait:
+
+  - name: ":python: Print some lorem ipsums"
+    command: "PYTHONPATH=. python3 -c \"import loremipsum; print(loremipsum.sentence(max_char=20))\" | tee result.txt"
+    plugins:
+      - docker#v5.15.0:
+          image: "python:3.13"
+      - artifacts#v1.11.0:
+          upload: "result.txt"
+
+  - wait:
+  
+  - name: "Annotate the sentence"
+    command: "cat result.txt | buildkite-agent annotate --style 'info' --context 'result'"
+    plugins:
+      - artifacts#v1.11.0:
+          download: result.txt
+
+  - wait:
+      
+  - name: ":python: Generate a paragraph"
+    command: |
+      export PYTHONPATH=.
+      python3 -c 'import loremipsum; print(loremipsum.paragraph(max_char=100))' > result2.txt
+    plugins:
+      - docker#v5.15.0:
+          image: "python:3.13"
+      - artifacts#v1.11.0:
+          upload: "result2.txt"
+
+  - wait:
+      
+  - name: "Annotate the paragraph"
+    command: "cat result2.txt | buildkite-agent annotate --style 'info' --context 'result2'"
+    plugins:
+      - artifacts#v1.11.0:
+          download: result2.txt
+  - wait:
+
+  - name: "Link to the artifacts"
+    command: |
+      buildkite-agent annotate --style info --context result Result 2 download: <a href="artifact://result2.txt">result2.txt</a>'
