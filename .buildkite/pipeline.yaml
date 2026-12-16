@@ -1,0 +1,15 @@
+agents:
+  queue: "pve"
+
+steps:
+  - name: "Install python module"
+    command: "pip install -e ."
+    plugins:
+      - docker#v5.15.0:
+          image: "python:3.13"
+
+  - name: "Install python module"
+    command: "python3 -c \"import loremipsum; loremipsum.sentence(max_char=20)\""
+    plugins:
+      - docker#v5.15.0:
+          image: "python:3.13"

@@ -14,3 +14,5 @@ error.log
 src/.idea*
 .DS_Store
 .idea*
+py_lorem.egg-info
+build
